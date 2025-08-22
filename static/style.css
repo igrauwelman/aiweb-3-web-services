@@ -1,0 +1,192 @@
+/* import different fonts */
+@import url('https://fonts.googleapis.com/css2?family=Pangolin&family=Special+Elite&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pangolin&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pangolin&family=Raleway:ital,wght@0,100..900;1,100..900&family=Special+Elite&display=swap');
+.pangolin-regular {
+  font-family: "Pangolin", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+.special-elite-regular {
+  font-family: "Special Elite", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+.raleway {
+  font-family: "Raleway", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+h1{
+  text-align: center;
+  font-family: "Pangolin", cursive;
+  display: inline-block;
+}
+#logoheader{
+  width: 35%;
+  display: inline-block;
+}
+#explanation{
+  background-color: #0d5a06;
+  width: fit-content;
+  border-radius: 6px;
+  position: relative;
+  padding: 8px;
+  font-family: "Pangolin", cursive;
+  color: #ffffff;
+  line-height: 22px;
+}
+#chat{
+  margin-bottom: 40px;
+  margin-top: 5px;
+  width: 70%;
+  display: inline-block;
+  position: relative;
+}
+.bot-bubble{
+  display: inline-block;
+  text-align: left;
+  border-radius: 6px;
+  width: 86%;
+  margin-left: 7%;
+  --bbColor: #0d5a06;
+  font-family: "Pangolin", cursive;
+  font-size: 17px;
+}
+.contents{
+  padding: 12px;
+  color: #ffffff;
+}
+.time{
+  font-size: 65%;
+  bottom: 0;
+  color: #f3f6f3;
+}
+.botname{
+  color: black;
+  margin-left: 5%;
+  text-align: left;
+}
+.user-bubble{
+  text-align: right;
+  border-radius: 6px;
+  width: 60%;
+  margin-left: 33%;
+  display: inline-block;
+  --bbColor: #d56a0b;
+  font-size: 17px;
+  font-family: "Raleway", sans-serif;
+}
+.username{
+  color: #811331;
+  margin-right: 5%;
+  text-align: right;
+}
+form{
+  background-color: #d56a0b;
+  padding: 2%;
+  margin-left: 33%;
+  border-radius: 6px;
+}
+form input[type=text]{
+  width: 60%;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  padding: 4px;
+  margin-left: 16%;
+  font-family: "Raleway", sans-serif;
+}
+form input[type=submit]{
+  padding: 8px;
+  background-color: #811331;
+  border-radius: 6px;
+  border-color: #811331;
+  color: #ffffff;
+  font-family: "Raleway", sans-serif;
+}
+form input[type=submit]:hover{
+  background-color: #c3335a;
+  border-color: #c3335a;
+}
+#infobox{
+  margin-left: 2%;
+  position: fixed;
+  display: inline-block;
+  width: 25%;
+  float: right;
+  top: 25%;
+  height: 430px;
+  font-family: "Special Elite", system-ui;
+  background-size: 100%;
+}
+.paper{
+  width: 100%;
+  height: 430px;
+  background: repeating-linear-gradient(#fdfdfd, #fdfdfd 30px, #e4e4e4 31px, #e4e4e4 32px);
+  line-height: 22px;
+  position: absolute;
+  z-index: -1;
+  border: 2px solid #e4e4e4;
+  border-radius: 6px;
+}
+#scorebox{
+  height: 88px;
+  float: right;
+  display: inline-block;
+  width: 25%;
+  position: fixed;
+  top: 4%;
+  margin-left: 2%;
+  overflow-y: scroll;
+  scrollbar-width: thin;
+  font-family: "Special Elite", system-ui;
+  z-index: 1;
+}
+.paper2{
+  width: 100%;
+  height: 88px;
+  background: repeating-linear-gradient(#fdfdfd, #fdfdfd 24px, #e4e4e4 23px, #e4e4e4 25px);
+  line-height: 9px;
+  position: absolute;
+  border: 2px solid #e4e4e4;
+  border-radius: 6px;
+}
+.infotext{
+  margin-left: 5px;
+}
+/* speech bubbles (adapted) from https://codepen.io/MarkBoots/pen/RwLPXgJ */
+[speech-bubble], [speech-bubble] * { box-sizing: border-box }
+
+[speech-bubble]{
+  --bbArrowSize: 1.5rem;
+  --bbBorderRadius: 0.25rem;
+  background: var(--bbColor);
+  border-radius: 6px;
+  position: relative;
+}
+
+[speech-bubble]::before{
+  content: '';
+  position: absolute;
+  background: var(--bbColor);
+}
+[speech-bubble][pbottom]::before{
+  --width: calc(var(--bbArrowSize) / 2 * 3);
+  height: var(--bbArrowSize);
+  width: var(--width);
+}
+[speech-bubble][pbottom]::before{
+  top: calc(100% - 2px);
+}
+[speech-bubble][pbottom][aleft]::before{
+  left: 1rem;
+  clip-path: polygon(25% 0, 100% 0, 0% 100%)
+}
+[speech-bubble][pbottom][aright]::before{
+  right: 1rem;
+  clip-path: polygon(0 0, 75% 0, 100% 100%)
+}
+
+
+

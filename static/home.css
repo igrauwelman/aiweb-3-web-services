@@ -1,0 +1,55 @@
+h1{
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+ul{
+    margin-left: 4%;
+    margin-right: 4%;
+    text-align: center;
+}
+li{
+    list-style-type: none;
+    font-size: 20px;
+    margin-bottom: 20px;
+    margin-right: 20px;
+    width: fit-content;
+    display: inline-block;
+    padding: 12px;
+
+}
+li a{
+    color: black;
+    text-decoration: none;
+    padding: 15px;
+}
+/* different repeating colors for the channel boxes */
+ul>li:nth-child(4n-3){
+    border: 2px solid #c62c87;
+    border-radius: 6px;
+}
+ul>li:nth-child(4n-3):hover{
+    background-color: #c62c87;
+}
+ul>li:nth-child(4n-2){
+    border: 2px solid #2c98c6;
+    border-radius: 6px;
+}
+ul>li:nth-child(4n-2):hover {
+    background-color: #2c98c6;
+}
+
+ul>li:nth-child(4n-1){
+    border: 2px solid #44c62c;
+    border-radius: 6px;
+}
+ul>li:nth-child(4n-1):hover{
+    background-color: #44c62c;
+}
+ul>li:nth-child(4n){
+    border: 2px solid #e67e22;
+    border-radius: 6px;
+}
+ul>li:nth-child(4n):hover{
+    background-color: #e67e22;
+}

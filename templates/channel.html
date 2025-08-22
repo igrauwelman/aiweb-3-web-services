@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Channel {{ channel.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename="style.css") }}">
+</head>
+
+<body>
+<div id="logoheader">
+    <img src="{{url_for('static', filename="img/logo.png")}}" alt="Speech bubbles logo" width="110" height="40" title="See all channels">
+    <a href="{{ url_for('home_page') }}"><p>See all channels</p></a>
+</div>
+
+{% if channel %}
+    <h1>Channel {{ channel.name }}</h1>
+    {% if channel.name == "Hangman" %}
+        <div id="explanation">Ready for a round of hangman? <br>
+            Here are the rules: To guess a letter, type the single letter. To guess a word, type the word followed by a question mark ('?'). <br>
+        To start a new game, type 'new game' or '!'. <br>
+        You can make 9 mistakes before the game is over. <br>
+        You start with a score of 150. For each incorrect guess, 10 points will be deducted. <br>
+        The score will change after the game is finished! If you win, the more guesses you needed, the more points will be deducted. <br>
+        If you lose, you will gain points for each correctly guessed letter.</div>
+    {% endif %}
+    <div id="chat">
+        {% for message in messages %}
+            {% if message.sender == "Bot" %}
+                <div speech-bubble pbottom aleft class="bot-bubble">
+                <p class="contents">{{ message.content }}</p>
+                <p class="time" style="text-align: right; padding-right: 3px;">{{ message.timestamp[0:10] }} {{ message.timestamp[11:19] }}</p>
+                </div>
+                    <h2 class="botname">{{ message.sender }}</h2>
+            {% else %}
+                <div speech-bubble pbottom aright class="user-bubble">
+                <p class="contents">{{ message.content }}</p>
+                <p class="time" style="text-align: left; padding-left: 3px">{{ message.timestamp[0:10] }} {{ message.timestamp[11:19] }}</p>
+            </div>
+                <h2 class="username">{{ message.sender }}</h2>
+            {% endif %}
+        {% endfor %}
+    <form action="post" method="post">
+    <input type="hidden" name="channel" value="{{ channel.endpoint | urlencode }}">
+    <input type="text" name="sender" id="sender" placeholder="Your name"> <br>
+    <input type="text" name="content" id="content" placeholder="Your message">
+    <input type="submit" value="Post">
+    </form>
+    </div>
+{% else %}
+    <h1>Channel not found. Please return to the <a href="{{ url_for('home_page') }}">Home Page</a>
+        or try again later.</h1>
+{% endif %}
+
+{% if variables != [] %}
+    <div class="paper2" id="scorebox">
+        {% for round, score in variables[1].items() %}
+            {% if round != "current_game_score" %}
+                <p style="display: inline-block; margin-left: 14px"><b>Round {{ round }}:</b> {{ score }}</p>
+            {% endif %}
+        {% endfor %}
+    </div>
+    
+    <div class="paper" id="infobox">
+        <p class="infotext">Current Score: {{ variables[1].current_game_score }} </p>
+        <p class="infotext">Lives left: {{variables[0].lives}}/9 </p>
+        <p class="infotext">the word: {{variables[0].underscored_word}} </p>
+        <p class="infotext">you tried: {{variables[0].already_tried}} </p>
+    
+        <pre>
+        {% if variables[0].lives == 8 %}
+    
+    
+                |
+               / \
+              |   |
+            ===============
+        {% elif variables[0].lives == 7 %}
+                +
+                |
+                |
+                |
+               / \
+              |   |
+            ===============
+        {% elif variables[0].lives == 6 %}
+                +--------+
+                |        |
+                |
+                |
+               / \
+              |   |
+            ===============
+        {% elif variables[0].lives == 5 %}
+                +--------+
+                |        |
+                |        O
+                |
+               / \
+              |   |
+            ===============
+        {% elif variables[0].lives == 4 %}
+                +--------+
+                |        |
+                |        O
+                |        |
+               / \
+              |   |
+            ===============
+        {% elif variables[0].lives == 3 %}
+                +--------+
+                |        |
+                |        O
+                |       /|
+               / \
+              |   |
+            ===============
+        {% elif variables[0].lives == 2 %}
+                +--------+
+                |        |
+                |        O
+                |       /|\
+               / \
+              |   |
+            ===============
+        {% elif variables[0].lives == 1 %}
+                +--------+
+                |        |
+                |        O
+                |       /|\
+               / \      /
+              |   |
+            ===============
+        {% elif variables[0].lives == 0 %}
+                +--------+
+                |        |
+                |        X
+                |       /|\
+               / \      / \
+              |   |
+            ===============
+        {% endif %}
+        </pre>
+    </div>
+{% endif %}
+
+
+</body>
+
+<script>
+    // function to automatically scroll to the bottom of the page (where the newest messages are)
+    // when the page has reloaded after sending a message
+    window.onload = function scrollToBottom() {
+        window.scrollTo(0, document.body.scrollHeight);
+        // to avoid letting the browser automatically scroll to the last position on the page
+        history.scrollRestoration = "manual";
+    }
+
+</script>
+
+
+</html>
